@@ -1,4 +1,4 @@
-package co.com.neoris.franchise_management_api.dto;
+package co.com.neoris.franchise_management_api.dto.request;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;

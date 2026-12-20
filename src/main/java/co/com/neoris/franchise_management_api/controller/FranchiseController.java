@@ -1,7 +1,7 @@
 package co.com.neoris.franchise_management_api.controller;
 
-import co.com.neoris.franchise_management_api.dto.FranchiseRequest;
-import co.com.neoris.franchise_management_api.dto.FranchiseResponse;
+import co.com.neoris.franchise_management_api.dto.request.FranchiseRequest;
+import co.com.neoris.franchise_management_api.dto.response.FranchiseResponse;
 import co.com.neoris.franchise_management_api.service.FranchiseService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
