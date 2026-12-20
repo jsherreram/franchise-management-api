@@ -1,8 +1,11 @@
 package co.com.neoris.franchise_management_api.repository;
 
 import co.com.neoris.franchise_management_api.entity.Franchise;
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.repository.CrudRepository;
 
-public interface FranchiseRepository extends JpaRepository<Franchise, Long> {
+/**
+ * Persistence operations for franchise entities.
+ */
+public interface FranchiseRepository extends CrudRepository<Franchise, Long> {
 
 }

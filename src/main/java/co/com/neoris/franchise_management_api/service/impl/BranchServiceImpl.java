@@ -9,21 +9,40 @@ import co.com.neoris.franchise_management_api.exception.ResourceNotFoundExceptio
 import co.com.neoris.franchise_management_api.repository.BranchRepository;
 import co.com.neoris.franchise_management_api.repository.FranchiseRepository;
 import co.com.neoris.franchise_management_api.service.BranchService;
-import jakarta.transaction.Transactional;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.stereotype.Service;
 
+/**
+ * Transactional implementation of branch creation and name updates.
+ */
 @Service
 public class BranchServiceImpl implements BranchService {
 
+    /**
+     * Repository used to persist and load branches.
+     */
     private final BranchRepository branchRepository;
 
+    /**
+     * Repository used to load parent franchises.
+     */
     private final FranchiseRepository franchiseRepository;
 
-    public BranchServiceImpl(BranchRepository branchRepository, FranchiseRepository franchiseRepository) {
+    /**
+     * Creates the service with its repositories.
+     *
+     * @param branchRepository repository for branch entities
+     * @param franchiseRepository repository for franchise entities
+     */
+    public BranchServiceImpl(BranchRepository branchRepository,
+                             FranchiseRepository franchiseRepository) {
         this.branchRepository = branchRepository;
         this.franchiseRepository = franchiseRepository;
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public BranchResponse saveBranch(Long franchiseId, BranchRequest request) {
@@ -41,6 +60,9 @@ public class BranchServiceImpl implements BranchService {
         return mapToResponse(savedBranch);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override
     @Transactional
     public BranchResponse updateBranchName(Long id, BranchRequest request) {
@@ -54,6 +76,12 @@ public class BranchServiceImpl implements BranchService {
 
     }
 
+    /**
+     * Maps a branch and its parent franchise to the API response shape.
+     *
+     * @param branch branch entity to map
+     * @return response containing branch and franchise data
+     */
     private BranchResponse mapToResponse(Branch branch) {
 
         Franchise franchise = branch.getFranchise();
