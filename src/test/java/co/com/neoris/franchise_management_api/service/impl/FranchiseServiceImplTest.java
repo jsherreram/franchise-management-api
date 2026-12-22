@@ -132,10 +132,7 @@ class FranchiseServiceImplTest {
                 );
 
         // Assert
-        assertEquals(
-                "Franchise not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Franchise with ID: 999 was not found.", exception.getMessage());
 
         verify(franchiseRepository).findById(franchiseId);
         verifyNoMoreInteractions(franchiseRepository);
@@ -246,10 +243,7 @@ class FranchiseServiceImplTest {
                 );
 
         // Assert
-        assertEquals(
-                "Franchise not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Franchise with ID: 999 was not found.", exception.getMessage());
 
         verify(franchiseRepository).existsById(franchiseId);
 

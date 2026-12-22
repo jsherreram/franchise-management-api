@@ -131,10 +131,7 @@ class ProductServiceImplTest {
         );
 
         // Assert
-        assertEquals(
-                "Branch not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Branch with ID: 999 was not found.", exception.getMessage());
 
         verify(branchRepository).findById(branchId);
         verifyNoInteractions(productRepository);
@@ -179,10 +176,7 @@ class ProductServiceImplTest {
         );
 
         // Assert
-        assertEquals(
-                "Product not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Product with ID: 999 was not found.", exception.getMessage());
 
         verify(productRepository).findById(productId);
         verify(productRepository, never()).delete(any(Product.class));
@@ -208,10 +202,7 @@ class ProductServiceImplTest {
         );
 
         // Assert
-        assertEquals(
-                "Product not found in branch: 2",
-                exception.getMessage()
-        );
+        assertEquals("Product with ID: 1 was not found in branch with ID: 2.", exception.getMessage());
 
         verify(productRepository).findById(productId);
         verify(productRepository, never()).delete(any(Product.class));
@@ -267,10 +258,7 @@ class ProductServiceImplTest {
         );
 
         // Assert
-        assertEquals(
-                "Product not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Product with ID: 999 was not found.", exception.getMessage());
 
         verify(productRepository).findById(productId);
         verifyNoMoreInteractions(productRepository);
@@ -330,10 +318,7 @@ class ProductServiceImplTest {
         );
 
         // Assert
-        assertEquals(
-                "Product not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Product with ID: 999 was not found.", exception.getMessage());
 
         verify(productRepository).findById(productId);
         verifyNoMoreInteractions(productRepository);
