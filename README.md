@@ -144,6 +144,8 @@ El esquema de la base de datos se inicializa mediante el archivo `database/init.
 
 Hibernate utiliza la estrategia `ddl-auto=validate`, por lo que valida el esquema existente sin modificar automáticamente su estructura.
 
+**Nota:** El archivo `database/init.sql` se ejecuta durante la inicialización de una instancia nueva de MySQL. Si el volumen `mysql_data` ya contiene información, el script no se ejecutará nuevamente de forma automática.
+
 ## Persistencia de datos
 
 Docker Compose configura un volumen persistente denominado `mysql_data`, asociado al directorio de datos de MySQL.
@@ -173,6 +175,22 @@ mvn clean test
 ```
 
 La ejecución mediante Maven requiere tener configuradas las variables de conexión a la base de datos y una instancia MySQL disponible.
+
+## Principales funcionalidades
+
+La API permite realizar las siguientes operaciones:
+
+- Creación de franquicias.
+- Actualización del nombre de franquicias.
+- Consulta del producto con mayor stock por sucursal para una franquicia.
+- Creación de sucursales.
+- Actualización del nombre de sucursales.
+- Creación de productos.
+- Actualización del nombre de productos.
+- Eliminación de productos asociado a una sucursal.
+- Actualización del stock de un producto.
+
+Para consultar los endpoints, parámetros y modelos de respuesta, acceder a la documentación interactiva Swagger.
 
 ## Despliegue en AWS
 
