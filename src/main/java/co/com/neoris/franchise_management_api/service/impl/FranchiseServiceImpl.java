@@ -68,7 +68,9 @@ public class FranchiseServiceImpl implements FranchiseService {
     public FranchiseResponse updateFranchiseName(Long id, FranchiseRequest request) {
 
         Franchise franchise = franchiseRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Franchise not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Franchise", id
+                ));
 
         franchise.setName(request.name());
 
@@ -86,7 +88,9 @@ public class FranchiseServiceImpl implements FranchiseService {
     public List<MaxStockProductResponse> getProductsWithMaxStock(Long franchiseId) {
 
         if (!franchiseRepository.existsById(franchiseId)) {
-            throw new ResourceNotFoundException("Franchise not found with id: " + franchiseId);
+            throw new ResourceNotFoundException(
+                    "Franchise", franchiseId
+            );
         }
 
         return productRepository.findMaxStockProductsByFranchise(franchiseId);

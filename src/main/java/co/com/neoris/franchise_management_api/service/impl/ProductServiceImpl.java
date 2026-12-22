@@ -52,7 +52,9 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponse saveProduct(Long branchId, ProductRequest request) {
 
         Branch branch = branchRepository.findById(branchId)
-                .orElseThrow(() -> new ResourceNotFoundException("Branch not found with id: " + branchId));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Branch", branchId
+                ));
 
         Product product = Product.builder()
                 .name(request.name())
@@ -73,10 +75,14 @@ public class ProductServiceImpl implements ProductService {
     public void deleteProduct(Long branchId, Long productId) {
 
         Product product = productRepository.findById(productId)
-                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + productId));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Product", productId
+                ));
 
         if (!product.getBranch().getId().equals(branchId)) {
-            throw new ResourceNotFoundException("Product not found in branch: " + branchId);
+            throw new ResourceNotFoundException(
+                    "Product with ID: " + productId + " was not found in branch with ID: " + branchId + "."
+            );
         }
 
         productRepository.delete(product);
@@ -90,7 +96,9 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponse updateProductStock(Long id, StockUpdateRequest request) {
 
         Product product = productRepository.findById(id)
-                .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id));
+                .orElseThrow(() -> new ResourceNotFoundException(
+                        "Product", id
+                ));
 
         product.setStock(request.stock());
 
@@ -105,7 +113,9 @@ public class ProductServiceImpl implements ProductService {
     public ProductResponse updateProductName(Long id, ProductNameUpdateRequest request) {
 
             Product product = productRepository.findById(id)
-                    .orElseThrow(() -> new ResourceNotFoundException("Product not found with id: " + id));
+                    .orElseThrow(() -> new ResourceNotFoundException(
+                            "Product", id
+                    ));
 
             product.setName(request.name());
 

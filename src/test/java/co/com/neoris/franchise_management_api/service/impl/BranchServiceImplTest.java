@@ -108,8 +108,7 @@ class BranchServiceImplTest {
         // Arrange
         Long franchiseId = 999L;
 
-        BranchRequest request =
-                new BranchRequest("New Branch");
+        BranchRequest request = new BranchRequest("New Branch");
 
         when(franchiseRepository.findById(franchiseId))
                 .thenReturn(Optional.empty());
@@ -123,10 +122,7 @@ class BranchServiceImplTest {
                 );
 
         // Assert
-        assertEquals(
-                "Franchise not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Franchise with ID: 999 was not found.", exception.getMessage());
 
         verify(franchiseRepository).findById(franchiseId);
         verifyNoInteractions(branchRepository);
@@ -167,6 +163,7 @@ class BranchServiceImplTest {
         );
 
         verify(branchRepository).findById(branchId);
+        verify(branchRepository, never()).save(any(Branch.class));
 
         verifyNoMoreInteractions(branchRepository);
         verifyNoInteractions(franchiseRepository);
@@ -193,10 +190,7 @@ class BranchServiceImplTest {
                 );
 
         // Assert
-        assertEquals(
-                "Branch not found with id: 999",
-                exception.getMessage()
-        );
+        assertEquals("Branch with ID: 999 was not found.", exception.getMessage());
 
         verify(branchRepository).findById(branchId);
 
